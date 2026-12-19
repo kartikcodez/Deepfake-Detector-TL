@@ -1,7 +1,13 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from display_utils import show_image
+
 import cv2
 from pathlib import Path
 
-video_path = Path(__file__).parent / "sample_inputs" / "sample.mp4"
+video_path = Path(__file__).resolve().parent.parent / "sample_inputs" / "sample.mp4"
 
 # Open the video
 cap = cv2.VideoCapture(str(video_path))
@@ -37,7 +43,7 @@ if ret:
     print("Shape:", frame.shape)
     print("Data type:", frame.dtype)
 
-    cv2.imshow("First Frame", frame)
+    show_image("First Frame", frame)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
 else:

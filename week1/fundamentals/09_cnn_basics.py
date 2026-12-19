@@ -4,7 +4,7 @@ import torch.nn as nn
 from pathlib import Path
 
 # Load and preprocess image
-image_path = Path(__file__).parent / "sample_inputs" / "sample.jpg"
+image_path = Path(__file__).resolve().parent.parent / "sample_inputs" / "sample.jpg"
 
 image = cv2.imread(str(image_path))
 

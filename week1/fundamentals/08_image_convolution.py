@@ -4,7 +4,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-image_path = Path(__file__).parent / "sample_inputs" / "sample.jpg"
+image_path = Path(__file__).resolve().parent.parent / "sample_inputs" / "sample.jpg"
 
 image = cv2.imread(str(image_path))
 

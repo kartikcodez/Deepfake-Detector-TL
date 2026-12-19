@@ -56,7 +56,7 @@ def extract_frames(video_path, output_dir, interval_seconds=1):
 
 def main():
 
-    base_dir = Path(__file__).parent
+    base_dir = Path(__file__).resolve().parent.parent
 
     input_dir = base_dir / "sample_inputs"
     output_dir = base_dir / "outputs" / "batch_frames"

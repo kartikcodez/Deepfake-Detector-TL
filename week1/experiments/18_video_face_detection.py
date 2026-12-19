@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from display_utils import show_image
+
 
 import cv2
 import mediapipe as mp
@@ -6,7 +12,7 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 from pathlib import Path
 
-base_dir = Path(__file__).parent
+base_dir = Path(__file__).resolve().parent.parent
 
 video_path = base_dir / "sample_inputs" / "sample.mp4"
 model_path = base_dir / "models" / "blaze_face_short_range.tflite"
@@ -154,7 +160,7 @@ try:
                 interpolation=cv2.INTER_AREA
             )
 
-            cv2.imshow(
+            show_image(
                 "Video Face Detection",
                 display_frame
             )

@@ -5,7 +5,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-image_path = Path(__file__).parent / "sample_inputs" / "sample.jpg"
+image_path = Path(__file__).resolve().parent.parent / "sample_inputs" / "sample.jpg"
 
 image = cv2.imread(str(image_path))
 
@@ -52,7 +52,7 @@ plt.title("Cropped Image")
 plt.axis("off")
 
 plt.tight_layout()
-output_dir = Path(__file__).parent / "outputs"
+output_dir = Path(__file__).resolve().parent.parent / "outputs"
 output_dir.mkdir(exist_ok=True)
 output_path = output_dir / "cropped_image.jpg"
 cv2.imwrite(str(output_path), cropped_image)

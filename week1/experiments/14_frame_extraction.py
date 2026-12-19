@@ -3,10 +3,10 @@ import cv2
 from pathlib import Path
 
 # Input video
-video_path = Path(__file__).parent / "sample_inputs" / "sample.mp4"
+video_path = Path(__file__).resolve().parent.parent / "sample_inputs" / "sample.mp4"
 
 # Output directory
-output_dir = Path(__file__).parent / "outputs" / "frames"
+output_dir = Path(__file__).resolve().parent.parent / "outputs" / "frames"
 output_dir.mkdir(parents=True, exist_ok=True)
 
 # Open video

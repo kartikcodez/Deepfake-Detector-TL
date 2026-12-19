@@ -1,13 +1,19 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from display_utils import show_image
+
 import cv2
 from pathlib import Path
-image_path = Path(__file__).parent / "sample_inputs" / "sample.jpg"
+image_path = Path(__file__).resolve().parent.parent / "sample_inputs" / "sample.jpg"
 image = cv2.imread(str(image_path))
 
 if image is None:
     raise FileNotFoundError("Could not load the image.")
 
 # Display the image
-cv2.imshow("Original Image", image)
+show_image("Original Image", image)
 
 print("Image type:", type(image))
 print("Image shape:", image.shape)
